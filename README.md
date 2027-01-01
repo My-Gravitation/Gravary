@@ -12,12 +12,12 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64%20%7C%20Android-0078D6?style=flat-square" alt="Windows x64 & Android" />
-    <img src="https://img.shields.io/badge/Release-v1.1.0-2EA44F?style=flat-square" alt="Release v1.1.0" />
+    <img src="https://img.shields.io/badge/Release-v1.0.0-2EA44F?style=flat-square" alt="Release v1.0.0" />
     <img src="https://img.shields.io/badge/Architecture-Local--First%20%C2%B7%20SQLite-4B5563?style=flat-square" alt="Local-First SQLite" />
     <img src="https://img.shields.io/badge/License-Proprietary%20(Personal%20Only)-B91C1C?style=flat-square" alt="Proprietary License" />
   </p>
   <p>
-    <a href="https://github.com/My-Gravitation/Gravary/releases/latest"><strong>📦 下载最新版（v1.1.0）</strong></a>
+    <a href="https://github.com/My-Gravitation/Gravary/releases/latest"><strong>📦 下载最新版（v1.0.0）</strong></a>
     ·
     <a href="./CHANGELOG.md">更新日志</a>
     ·
@@ -56,6 +56,8 @@
 
 ## 🖼️ 界面与功能预览
 
+部分配图为早期试用版界面示意，实际以当前版本为准。
+
 | 桌面端暗色磨砂瀑布流工作台 | 桌面端三栏看图与右侧文件夹墙 |
 | :---: | :---: |
 | <img src="./assets/pc-workbench.png" alt="万有 Gravary 桌面暗色瀑布流工作台" width="460" /> | <img src="./assets/pc-viewer.png" alt="万有 Gravary 桌面三栏看图与文件夹墙" width="460" /> |
@@ -65,6 +67,8 @@
 ---
 
 ## 🚀 核心功能一览
+
+**元旦版新增**：首次启动指南和按需/后台缩略图加载，同一工作台原位看图、混合素材瀑布流、逐张确认 AI 评分、磁盘镜像与双向同步，以及原生 Rust 只读浏览试用入口；安卓 Build 44 进一步优化相册与照片墙交互。
 
 | 模块 | 主要能力 |
 | --- | --- |
@@ -80,26 +84,27 @@
 
 ## 📦 下载与快速开始
 
+2027 元旦版采用正式版编号 1.0.0；此前 1.0.1、1.1.0 为试用阶段编号，不是时间顺序。Windows 正式版、Android 测试版 Build 44。旧版用户请先备份；若系统提示拒绝降级，不要强行覆盖。
 前往 [**Releases 页面**](https://github.com/My-Gravitation/Gravary/releases/latest) 下载对应安装包，并建议核对 SHA-256 校验值（完整版本变更见 [CHANGELOG.md](./CHANGELOG.md)）：
 
 | 平台 | 安装包 | 版本 | 大小 | SHA-256 |
 | --- | --- | --- | ---: | --- |
-| Windows 10/11 (x64) | `Gravary-1.1.0-setup.exe` | `1.1.0` | 119.2 MB | `AE2F02065143CEEA1EB2B2606B8C143C643EA2EB2B3BA045AA62BDDD7289756F` |
-| Android | `Gravary-1.1.0.apk` | `1.1.0` (39) | 83.3 MB | `99B977A61567ED7DB97E775676EB7149B80AE33683772ABADE025BBAFADB8EA6` |
+| Windows 10/11 (x64) | `Gravary-1.0.0-setup.exe` | `1.0.0` | 119.9 MiB | `ACBE8CB9AE913519C02E6A523004C09C8350C5A78F9BA678017ADC7616AA9476` |
+| Android 测试版 | `Gravary-1.0.0.apk` | `1.0.0` (44) | 83.8 MiB | `D20F0A9BC99825E358D4C79185AB169700DDDB31B7C0A45666A0187A9B356BF9` |
 
 PowerShell 校验示例：
 ```powershell
-Get-FileHash .\Gravary-1.1.0-setup.exe -Algorithm SHA256
+Get-FileHash .\Gravary-1.0.0-setup.exe -Algorithm SHA256
 ```
 
-1. **Windows 端**：运行 `Gravary-1.1.0-setup.exe` 安装向导（支持自选安装路径，卸载不会删除你的素材与资料目录，旧版 `1.0.x` 可直接覆盖升级）。
-2. **Android 端**：安装 `Gravary-1.1.0.apk`（正式版 `1.0.x` 可直接覆盖升级）后可先离线浏览手机相册，或在电脑端「设置 → 局域网同步」打开二维码，在手机端点「扫码连接」配对。
+1. **Windows 端**：运行本次正式版安装包。首次打开可选择素材文件夹、预加载方式和操作指引；安装前备份素材与整理数据。
+2. **Android 端（测试版）**：Build 44 已在 Android 15 隔离模拟器验证。可离线浏览相册，或通过电脑设置中的局域网同步二维码配对。安装前先备份标签、评分和原始文件。
 
 > [!IMPORTANT]
 > **旧安卓试用版（原 `LocalAssetManager` 调试签名）用户升级提醒**：正式版起使用自有发布签名，无法直接覆盖旧调试包。请先在旧版「手机相册 → 本地标签与备份 → 备份标签与评分」保存到系统「文档」下的独立目录，另行备份照片/视频与需要保留的设置，再卸载旧版、安装新版并恢复备份。
 
 > [!NOTE]
-> 当前 Windows 安装程序尚未附带商业 Authenticode 代码签名。如首次运行触发 SmartScreen 提示，请在确认 SHA-256 与发布页完全一致后点击 **「更多信息」→「仍要运行」**。
+> Windows 安装包尚未附带商业 Authenticode 签名，请仅从官方发布渠道获取并核对 SHA-256；若系统或管理策略阻止安装，请不要强行绕过。
 
 ---
 
@@ -121,7 +126,7 @@ Get-FileHash .\Gravary-1.1.0-setup.exe -Algorithm SHA256
 
 ## 💾 数据存放与备份原则
 
-- `<素材目录>/.lam-library/index.db`：可重建的本地 SQLite 索引（`1.1.0` 仍使用 v19 兼容基础结构，AI 建议与已评估记录保存在独立扩展/惰性表中，无缝兼容 `1.0.x`）。
+- `<素材目录>/.lam-library/index.db`：本地 SQLite 索引和资料库记录。备份时请保留完整目录。
 - `<素材目录>/.media_meta/`：用户整理成果镜像（标签树、评分、虚拟文件夹归属及 `trash/` 应用内回收文件），扫描与监控自动跳过。
 - **备份方法**：退出软件后，连同素材根目录下的 `.lam-library` 与 `.media_meta` 一起备份或拷贝至新设备，即可无损继承全部整理结果。
 
